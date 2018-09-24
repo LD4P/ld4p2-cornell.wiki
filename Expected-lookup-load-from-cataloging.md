@@ -26,3 +26,12 @@ Observation from narrated video while cataloging a Carlo Zecchi compilation CD t
 | ----------- | -------- | -------- | ----- | ------- | 
 | Lookup      | 5        | 78       | 83    | 0.038/s |
 | Record view | 1        | 39       | 40    | 0.019/s |
+
+## 2018-09-21 - Sarah / Voyager / Bali Tourism Guide
+
+In-person observation and discussion over 20 minutes, assume this would have taken about 10 minutes without the discussion. Thus 600s.
+
+| Type        | LC NAMES | Rate    |
+| ----------- | -------- | ------- | 
+| Lookup      | 12       | 0.020/s |
+| Record view | 15       | 0.025/s |
