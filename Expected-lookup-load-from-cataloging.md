@@ -1,5 +1,7 @@
 Notes on lookup and record view activity while cataloging in order to make an estimate of what load we might expect from a number of catalogers using the LD4P2 lookup services.
 
+**ROUGH ESTIMATE - Expect about 1.2 lookups and 1.2 record views per minute per active cataloger (~0.02/s each)**
+
 ## 2018-07-31 - Tracey / Connexion / Opera CD
 
 In-person observation with much narration and discussion will have slowed the lookup rate by some amount (so this is a lower bound). The connexions service went down for part of the observation time which further slowed the process. Total time was 10 minutes.
