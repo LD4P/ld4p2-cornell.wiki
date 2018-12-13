@@ -38,7 +38,7 @@ WHERE
 
 As of 2018-12-11 there are 33216 Wikidata entities that have both wdt:P1953 (Discogs artist IDs) and wdt:P244 (Library of Congress Authority IDs) identifiers.
 
-Query: https://query.wikidata.org/sparql?query=SELECT%20(COUNT(%3Fitem)%20AS%20%3FhasBothIDs)%0AWHERE%0A%7B%0A%3Fitem%20wdt%3AP1953%20%3Fo1%20.%0A%3Fitem%20wdt%3AP244%20%3Fo2%20.%0A%7D%0A%0A
+Query: http://tinyurl.com/ycg5b5vb
 
 SELECT (COUNT(?item) AS ?hasBothIDs)
 WHERE
