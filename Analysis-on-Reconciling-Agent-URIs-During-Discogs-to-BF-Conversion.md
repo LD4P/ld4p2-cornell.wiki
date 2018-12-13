@@ -9,6 +9,8 @@ There is little evidence we could easily query id.loc.gov data for Discog refere
 * MARC 024s are unevenly populated, they contain few (if any) Discogs identifiers, and even if present in the MARC they are not reflected in the id.loc.gov RDF
 * Authority record note fields occasionally reference Discogs, but the information is structured in a way that would not allow a simple one-to-one mapping and would conditional logic and parsing. Perhaps sophisticated methods entity matching could be explored in the future.
 
+***
+
 Query: https://tinyurl.com/ydz8gvx5
 
 prefix owl: <http://www.w3.org/2002/07/owl#>
@@ -21,11 +23,15 @@ SELECT ?s ?source ?o WHERE {
 }
 LIMIT 10
 
+***
+
 # Direct connections through Wikidata (and indirect connections to id.loc.gov)
 A more promising strategy would be to query Wikidata with Discogs identifiers to find Wikidata and id.loc.gov URI equivalents.
 
 ## Mapping
 As of 2018-12-13 there are 97324 Wikidata entities with Discog identifiers. 
+
+***
 
 Query: http://tinyurl.com/yc7lk3l7
 
@@ -36,7 +42,11 @@ WHERE
 
 }
 
+***
+
 As of 2018-12-11 there are 33216 Wikidata entities that have both wdt:P1953 (Discogs artist IDs) and wdt:P244 (Library of Congress Authority IDs) identifiers.
+
+***
 
 Query: http://tinyurl.com/ycg5b5vb
 
@@ -47,6 +57,8 @@ WHERE
 ?item wdt:P244 ?o2 .
 }
 
+***
+
 This means when converting, we could search agent identifiers in the Discogs json against Wikidata, and possibly find a Wikidata URI and/or an equivalent Library of Congress identifier. 
 
 For example http://www.wikidata.org/entity/Q40912 (Frank Sinatra) includes both the Discogs identifier "52833" and the Library of Congress identifier "n50026395". With these equivalencies, the converter could write the id.loc.gov RWO URI in the RDF output using the pattern:
@@ -55,6 +67,8 @@ http://id.loc.gov/rwo/agents/[Library of Congress indentifier] e.g. http://id.lo
 
 ## Coverage/Frequency of Discogs Agents in Wikidata (including LCNAF IDs)
 Using the isolated Discogs json for the Sinatra project (https://github.com/LD4P/ld4p2-cornell/blob/master/Sinatra/Discogs/annotated_sinatra.json), the first 40 unique agent identifiers were queried against Wikidata. 
+
+***
 
 Query: http://tinyurl.com/y7ml8ae9
 
@@ -74,6 +88,8 @@ WHERE
 
 }
 
+***
+
 The results:
 
 Wikidata URIs found: 13 (32.5%)
@@ -83,6 +99,8 @@ When we allow duplicate identifiers to remain (which is a better indiction of ho
 
 Wikidata URIs found: 39 (59%)
 Wikidata URIs with LCNAF IDs found: 29 (44%)
+
+***
 
 Query: http://tinyurl.com/y9p2xpp5
 
@@ -107,5 +125,5 @@ WHERE
   OPTIONAL { ?item wdt:P244 ?idURI. }
 
 }
- 
 
+***
