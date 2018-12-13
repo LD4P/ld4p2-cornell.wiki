@@ -9,8 +9,8 @@ There is little evidence we could easily query id.loc.gov data for Discog refere
 * MARC 024s are unevenly populated, they contain few (if any) Discogs identifiers, and even if present in the MARC they are not reflected in the id.loc.gov RDF
 * Authority record note fields occasionally reference Discogs, but the information is structured in a way that would not allow a simple one-to-one mapping and would conditional logic and parsing. Perhaps sophisticated methods entity matching could be explored in the future.
 
-``Query: https://tinyurl.com/ydz8gvx5
-
+Query: https://tinyurl.com/ydz8gvx5
+``
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
@@ -19,8 +19,7 @@ SELECT ?s ?source ?o WHERE {
  ?source <http://www.loc.gov/mads/rdf/v1#citation-note> ?o .
  FILTER regex(str(?o), "\\{.*discog.*\\}$", "i")
 }
-LIMIT 10
-``
+LIMIT 10``
 
 # Direct connections through Wikidata (and indirect connections to id.loc.gov)
 A more promising strategy would be to query Wikidata with Discogs identifiers to find Wikidata and id.loc.gov URI equivalents.
