@@ -25,6 +25,17 @@ LIMIT 10
 A more promising strategy would be to query Wikidata with Discogs identifiers to find Wikidata and id.loc.gov URI equivalents.
 
 ## Mapping
+As of 2018-12-13 there are 97324 Wikidata entities with Discog identifiers. 
+
+Query: http://tinyurl.com/yc7lk3l7
+
+Select (COUNT(?item) AS ?totalDiscogIDs)
+WHERE
+{
+?item wdt:P1953 ?discogsID .
+
+}
+
 As of 2018-12-11 there are 33216 Wikidata entities that have both wdt:P1953 (Discogs artist IDs) and wdt:P244 (Library of Congress Authority IDs) identifiers.
 
 Query: https://query.wikidata.org/sparql?query=SELECT%20(COUNT(%3Fitem)%20AS%20%3FhasBothIDs)%0AWHERE%0A%7B%0A%3Fitem%20wdt%3AP1953%20%3Fo1%20.%0A%3Fitem%20wdt%3AP244%20%3Fo2%20.%0A%7D%0A%0A
@@ -36,7 +47,7 @@ WHERE
 ?item wdt:P244 ?o2 .
 }
 
-This means when converting, we could search agent identifiers in the Discogs json against Wikidata, and possibly find an equivalent Library of Congress identifier. 
+This means when converting, we could search agent identifiers in the Discogs json against Wikidata, and possibly find a Wikidata URI and/or an equivalent Library of Congress identifier. 
 
 For example http://www.wikidata.org/entity/Q40912 (Frank Sinatra) includes both the Discogs identifier "52833" and the Library of Congress identifier "n50026395". With these equivalencies, the converter could write the id.loc.gov RWO URI in the RDF output using the pattern:
 
