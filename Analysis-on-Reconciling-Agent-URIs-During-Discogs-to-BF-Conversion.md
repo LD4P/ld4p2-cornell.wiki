@@ -28,7 +28,7 @@ A more promising strategy would be to query Wikidata with Discogs identifiers to
 ## Mapping
 As of 2018-12-13 there are 97324 Wikidata entities with Discog identifiers. 
 
-### Query: 
+### Query
 http://tinyurl.com/yc7lk3l7
 
 Select (COUNT(?item) AS ?totalDiscogIDs)
