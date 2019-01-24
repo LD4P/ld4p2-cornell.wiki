@@ -9,7 +9,7 @@ The second example includes full tracklist data with extra artists.
 ```
 {
   "@context": {
-    "bibframe": "http://bibframe.org/vocab/",
+    "bibframe": "http://id.loc.gov/ontologies/bibframe/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -245,7 +245,7 @@ The second example includes full tracklist data with extra artists.
 ```
 ### N3
 ```
-@prefix ns0: <http://bibframe.org/vocab/> .
+@prefix ns0: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -373,7 +373,7 @@ The second example includes full tracklist data with extra artists.
 ```
 {
   "@context": {
-    "bibframe": "http://bibframe.org/vocab/",
+    "bibframe": "http://id.loc.gov/ontologies/bibframe/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
@@ -642,7 +642,7 @@ The second example includes full tracklist data with extra artists.
 ```
 ### N3
 ```
-@prefix ns0: <http://bibframe.org/vocab/> .
+@prefix ns0: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
