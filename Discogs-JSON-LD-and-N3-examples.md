@@ -18,7 +18,7 @@ The second example includes full tracklist data with extra artists.
     {
       "@id": "Work1",
       "@type": "bibframe:Work",
-      "rdfs:label": "I Guess I'll Have To Dream The Rest",
+      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
       "bibframe:contribution": {
         "@id": "PrimaryContribution1"
       },
@@ -42,7 +42,7 @@ The second example includes full tracklist data with extra artists.
       "bibframe:agent": {
         "@id": "Frank Sinatra"
       },
-      "@type": "bibframe:Contribution"
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution"
     },
     {
       "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009",
@@ -52,7 +52,7 @@ The second example includes full tracklist data with extra artists.
     {
       "@id": "Instance1",
       "@type": "bibframe:Instance",
-      "rdfs:label": "I Guess I'll Have To Dream The Rest",
+      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
       "bibframe:editionStatement": "Promo",
       "bibframe:dimensions": {
         "@id": "7 inches"
@@ -382,7 +382,7 @@ The second example includes full tracklist data with extra artists.
     {
       "@id": "Work1",
       "@type": "bibframe:Work",
-      "rdfs:label": "Sorry / Why Remind Me",
+      "bf2:mainTitle": "Sorry / Why Remind Me",
       "bibframe:genreForm": [
         {
           "@id": "http://id.loc.gov/authorities/genreForms/gf2014026879"
@@ -423,14 +423,14 @@ The second example includes full tracklist data with extra artists.
     },
     {
       "@id": "PrimaryContribution1",
-      "@type": "bibframe:Contribution",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
       "bibframe:agent": {
         "@id": "Frank Sinatra"
       }
     },
     {
       "@id": "PrimaryContribution2",
-      "@type": "bibframe:Contribution",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
       "bibframe:agent": {
         "@id": "The Modernaires"
       }
@@ -438,7 +438,7 @@ The second example includes full tracklist data with extra artists.
     {
       "@id": "Instance1",
       "@type": "bibframe:Instance",
-      "rdfs:label": "Sorry / Why Remind Me",
+      "bf2:mainTitle": "Sorry / Why Remind Me",
       "bibframe:dimensions": {
         "@id": "7 inches"
       },
