@@ -11,8 +11,8 @@ The examples do not include tracklist data or any extra artists, though the seco
   "@context": {
     "bibframe": "http://bibframe.org/vocab/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   },
   "@graph": [
     {
@@ -22,17 +22,27 @@ The examples do not include tracklist data or any extra artists, though the seco
       "bibframe:contribution": {
         "@id": "PrimaryContribution1"
       },
-	  "bibframe:genreForm": {
-	    "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009"
-	  },
+      "bibframe:genreForm": {
+        "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009"
+      },
       "bibframe:hasInstance": {
         "@id": "Instance1"
-      }
+      },
+      "bibframe:hasPart": [
+        {
+          "@id": "Work2"
+        },
+        {
+          "@id": "Work3"
+        }
+      ]
     },
     {
       "@id": "PrimaryContribution1",
-      "@type": "bibframe:Contribution",
-      "bibframe:agent": "Frank Sinatra"
+      "bibframe:agent": {
+        "@id": "Frank Sinatra"
+      },
+      "@type": "bibframe:Contribution"
     },
     {
       "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009",
@@ -43,30 +53,16 @@ The examples do not include tracklist data or any extra artists, though the seco
       "@id": "Instance1",
       "@type": "bibframe:Instance",
       "rdfs:label": "I Guess I'll Have To Dream The Rest",
+      "bibframe:editionStatement": "Promo",
       "bibframe:dimensions": {
         "@id": "7 inches"
-      },
-      "bibframe:editionStatement": "Promo",
-      "bibframe:carrier": {
-        "@id": "http://id.loc.gov/vocabulary/carriers/sd"
       },
       "bibframe:baseMaterial": {
         "@id": "http://vocab.getty.edu/aat/300014502"
       },
-      "bibframe:identifiedBy": [
-        {
-          "@id": "IdentifierPrimary"
-        },
-        {
-          "@id": "Identifier1"
-        },
-        {
-          "@id": "Identifier2"
-        },
-        {
-          "@id": "Identifier3"
-        }
-      ],
+      "bibframe:carrier": {
+        "@id": "http://id.loc.gov/vocabulary/carriers/sd"
+      },
       "bibframe:provisionActivity": [
         {
           "@id": "ProvisionActivityDate"
@@ -81,35 +77,112 @@ The examples do not include tracklist data or any extra artists, though the seco
           "@id": "ProvisionActivity3"
         }
       ],
-      "bibframe:soundCharacteristic": [
+      "bibframe:identifiedBy": [
         {
-          "@id": "http://id.loc.gov/vocabulary/mplayback/mon"
+          "@id": "IdentifierPrimary"
         },
+        {
+          "@id": "Identifier1"
+        },
+        {
+          "@id": "Identifier2"
+        },
+        {
+          "@id": "Identifier3"
+        }
+      ],
+      "bibframe:soundCharacteristic": [
         {
           "@id": "PlayingSpeed1"
         },
         {
           "@id": "http://id.loc.gov/vocabulary/mplayback/ste"
+        },
+        {
+          "@id": "http://id.loc.gov/vocabulary/mplayback/mon"
         }
       ]
+    },
+    {
+      "@id": "http://vocab.getty.edu/aat/300014502",
+      "@type": "bibframe:BaseMaterial",
+      "rdfs:label": "Vinyl"
     },
     {
       "@id": "http://id.loc.gov/vocabulary/carriers/sd",
       "@type": "bibframe:Carrier",
       "rdfs:label": "audio disc"
     },
-	{
-	  "@id": "http://vocab.getty.edu/aat/300014502",
-	  "rdfs:label": "Vinyl",
-	  "@type": "bibframe:BaseMaterial"
-	},
+    {
+      "@id": "ProvisionActivityDate",
+      "bibframe:date": {
+        "@value": "1971",
+        "@type": "xsd:date"
+      },
+      "@type": "bibframe:ProvisionActivity"
+    },
+    {
+      "@id": "ProvisionActivity1",
+      "bibframe:agent": {
+        "@id": "TV Music Co."
+      },
+      "@type": "bibframe:ProvisionActivity"
+    },
+    {
+      "@id": "ProvisionActivity2",
+      "bibframe:agent": {
+        "@id": "Columbia Records"
+      },
+      "@type": "bibframe:ProvisionActivity"
+    },
+    {
+      "@id": "ProvisionActivity3",
+      "bibframe:agent": {
+        "@id": "TV Music Co."
+      },
+      "@type": "bibframe:ProvisionActivity"
+    },
+    {
+      "@id": "TV Music Co.",
+      "@type": "bibframe:Agent",
+      "bibframe:role": [
+        {
+          "@id": "PA_Role1"
+        },
+        {
+          "@id": "PA_Role3"
+        }
+      ]
+    },
+    {
+      "@id": "Columbia Records",
+      "@type": "bibframe:Agent",
+      "bibframe:role": {
+        "@id": "PA_Role2"
+      }
+    },
+    {
+      "@id": "PA_Role1",
+      "@type": "bibframe:Role",
+      "rdfs:label": "Label"
+    },
+    {
+      "@id": "PA_Role2",
+      "@type": "bibframe:Role",
+      "rdfs:label": "Licensed From"
+    },
+    {
+      "@id": "PA_Role3",
+      "@type": "bibframe:Role",
+      "rdfs:label": "Published By"
+    },
     {
       "@id": "IdentifierPrimary",
+      "@type": "bibframe:Identifier",
       "rdf:value": {
         "@value": "7141302",
         "@type": "xsd:integer"
-      },
-      "@type": "bibframe:Identifier"
+      }
     },
     {
       "@id": "Identifier1",
@@ -127,59 +200,6 @@ The examples do not include tracklist data or any extra artists, though the seco
       "rdfs:label": "ZSP-3842-B"
     },
     {
-      "@id": "ProvisionActivityDate",
-      "@type": "bibframe:ProvisionActivity",
-      "bibframe:date": {
-        "@value": "1971",
-        "@type": "xsd:date"
-      }
-    },
-    {
-      "@id": "ProvisionActivity1",
-      "@type": "bibframe:ProvisionActivity",
-      "bibframe:agent": {
-        "@id": "TV Music Co."
-      }
-    },
-    {
-      "@id": "ProvisionActivity2",
-      "@type": "bibframe:ProvisionActivity",
-      "bibframe:agent": {
-        "@id": "Columbia Records"
-      }
-    },
-    {
-      "@id": "ProvisionActivity3",
-      "@type": "bibframe:ProvisionActivity",
-      "bibframe:agent": {
-        "@id": "TV Music Co."
-      }
-    },
-    {
-      "@id": "TV Music Co.",
-      "bibframe:role": [
-        {
-          "@id": "Role1"
-        },
-        {
-          "@id": "Role3"
-        }
-      ],
-      "@type": "bibframe:Agent"
-    },
-    {
-      "@id": "Columbia Records",
-      "bibframe:role": {
-        "@id": "Role2"
-      },
-      "@type": "bibframe:Agent"
-    },
-    {
-      "@id": "http://id.loc.gov/vocabulary/mplayback/mon",
-      "@type": "bibframe:PlaybackChannel",
-      "rdfs:label": "mono"
-    },
-    {
       "@id": "PlayingSpeed1",
       "@type": "bibframe:PlayingSpeed",
       "rdfs:label": "45 RPM"
@@ -188,6 +208,37 @@ The examples do not include tracklist data or any extra artists, though the seco
       "@id": "http://id.loc.gov/vocabulary/mplayback/ste",
       "@type": "bibframe:PlaybackChannel",
       "rdfs:label": "stereo"
+    },
+    {
+      "@id": "http://id.loc.gov/vocabulary/mplayback/mon",
+      "@type": "bibframe:PlaybackChannel",
+      "rdfs:label": "mono"
+    },
+    {
+      "@id": "Work2",
+      "bibframe:duration": "2:42",
+      "@type": "bibframe:Work",
+      "bibframe:title": {
+        "@id": "Work2Title"
+      }
+    },
+    {
+      "@id": "Work2Title",
+      "@type": "bibframe:Title",
+      "rdfs:label": "I Guess I'll Have To Dream The Rest"
+    },
+    {
+      "@id": "Work3",
+      "bibframe:duration": "2:42",
+      "@type": "bibframe:Work",
+      "bibframe:title": {
+        "@id": "Work3Title"
+      }
+    },
+    {
+      "@id": "Work3Title",
+      "@type": "bibframe:Title",
+      "rdfs:label": "I Guess I'll Have To Dream The Rest"
     }
   ]
 }
@@ -204,11 +255,12 @@ The examples do not include tracklist data or any extra artists, though the seco
   ns0:contribution <http://njh.me/PrimaryContribution1> ;
   ns0:genreForm <http://id.loc.gov/authorities/genreForms/gf2014027009> ;
   ns0:hasInstance <http://njh.me/Instance1> ;
+  ns0:hasPart <http://njh.me/Work2>, <http://njh.me/Work3> ;
   rdfs:label "I Guess I'll Have To Dream The Rest"^^xsd:string .
 
 <http://njh.me/PrimaryContribution1>
   a ns0:Contribution ;
-  ns0:agent "Frank Sinatra"^^xsd:string .
+  ns0:agent <http://njh.me/Frank Sinatra> .
 
 <http://id.loc.gov/authorities/genreForms/gf2014027009>
   a ns0:GenreForm ;
@@ -222,8 +274,18 @@ The examples do not include tracklist data or any extra artists, though the seco
   ns0:editionStatement "Promo"^^xsd:string ;
   ns0:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2>, <http://njh.me/Identifier3> ;
   ns0:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1>, <http://njh.me/ProvisionActivity2>, <http://njh.me/ProvisionActivity3> ;
-  ns0:soundCharacteristic <http://id.loc.gov/vocabulary/mplayback/mon>, <http://njh.me/PlayingSpeed1>, <http://id.loc.gov/vocabulary/mplayback/ste> ;
+  ns0:soundCharacteristic <http://njh.me/PlayingSpeed1>, <http://id.loc.gov/vocabulary/mplayback/ste>, <http://id.loc.gov/vocabulary/mplayback/mon> ;
   rdfs:label "I Guess I'll Have To Dream The Rest"^^xsd:string .
+
+<http://njh.me/Work2>
+  a ns0:Work ;
+  ns0:duration "2:42"^^xsd:string ;
+  ns0:title <http://njh.me/Work2Title> .
+
+<http://njh.me/Work3>
+  a ns0:Work ;
+  ns0:duration "2:42"^^xsd:string ;
+  ns0:title <http://njh.me/Work3Title> .
 
 <http://vocab.getty.edu/aat/300014502>
   a ns0:BaseMaterial ;
@@ -265,10 +327,6 @@ The examples do not include tracklist data or any extra artists, though the seco
   a ns0:ProvisionActivity ;
   ns0:agent <http://njh.me/TV Music Co.> .
 
-<http://id.loc.gov/vocabulary/mplayback/mon>
-  a ns0:PlaybackChannel ;
-  rdfs:label "mono"^^xsd:string .
-
 <http://njh.me/PlayingSpeed1>
   a ns0:PlayingSpeed ;
   rdfs:label "45 RPM"^^xsd:string .
@@ -277,13 +335,37 @@ The examples do not include tracklist data or any extra artists, though the seco
   a ns0:PlaybackChannel ;
   rdfs:label "stereo"^^xsd:string .
 
+<http://id.loc.gov/vocabulary/mplayback/mon>
+  a ns0:PlaybackChannel ;
+  rdfs:label "mono"^^xsd:string .
+
 <http://njh.me/TV Music Co.>
   a ns0:Agent ;
-  ns0:role <http://njh.me/Role1>, <http://njh.me/Role3> .
+  ns0:role <http://njh.me/PA_Role1>, <http://njh.me/PA_Role3> .
 
 <http://njh.me/Columbia Records>
   a ns0:Agent ;
-  ns0:role <http://njh.me/Role2> .
+  ns0:role <http://njh.me/PA_Role2> .
+
+<http://njh.me/PA_Role1>
+  a ns0:Role ;
+  rdfs:label "Label"^^xsd:string .
+
+<http://njh.me/PA_Role3>
+  a ns0:Role ;
+  rdfs:label "Published By"^^xsd:string .
+
+<http://njh.me/PA_Role2>
+  a ns0:Role ;
+  rdfs:label "Licensed From"^^xsd:string .
+
+<http://njh.me/Work2Title>
+  a ns0:Title ;
+  rdfs:label "I Guess I'll Have To Dream The Rest"^^xsd:string .
+
+<http://njh.me/Work3Title>
+  a ns0:Title ;
+  rdfs:label "I Guess I'll Have To Dream The Rest"^^xsd:string .
 ```
 ## Example 2
 
