@@ -9,7 +9,7 @@ The second example includes full tracklist data with extra artists.
 ```
 {
   "@context": {
-    "bibframe": "http://id.loc.gov/ontologies/bibframe/",
+    "bf2": "http://id.loc.gov/ontologies/bibframe/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -17,18 +17,31 @@ The second example includes full tracklist data with extra artists.
   "@graph": [
     {
       "@id": "Work1",
-      "@type": "bibframe:Work",
-      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
-      "bibframe:contribution": {
-        "@id": "PrimaryContribution1"
+      "@type": [
+        "bf2:Work",
+        "bf2:Audio"
+      ],
+      "bf2:title": {
+        "@id": "Work1Title"
       },
-      "bibframe:genreForm": {
+      "bf2:genreForm": {
         "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009"
       },
-      "bibframe:hasInstance": {
+      "bf2:contribution": [
+        {
+          "@id": "PrimaryContribution1"
+        },
+        {
+          "@id": "SecondaryContribution1"
+        },
+        {
+          "@id": "SecondaryContribution2"
+        }
+      ],
+      "bf2:hasInstance": {
         "@id": "Instance1"
       },
-      "bibframe:hasPart": [
+      "bf2:hasPart": [
         {
           "@id": "Work2"
         },
@@ -38,46 +51,74 @@ The second example includes full tracklist data with extra artists.
       ]
     },
     {
-      "@id": "PrimaryContribution1",
-      "bibframe:agent": {
-        "@id": "Frank Sinatra"
-      },
-      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution"
+      "@id": "Work1Title",
+      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest"
     },
     {
       "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009",
-      "@type": "bibframe:GenreForm",
+      "@type": "bf2:GenreForm",
       "rdfs:label": "Popular music"
     },
     {
+      "@id": "PrimaryContribution1",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "Frank Sinatra"
+      }
+    },
+    {
+      "@id": "SecondaryContribution1",
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
+        "@id": "Harold Green"
+      }
+    },
+    {
+      "@id": "SecondaryContribution2",
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
+        "@id": "Mickey Stoner"
+      }
+    },
+    {
+      "@id": "Harold Green",
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "SecondaryContrbutor_Role1"
+      }
+    },
+    {
+      "@id": "Mickey Stoner",
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "SecondaryContrbutor_Role2"
+      }
+    },
+    {
+      "@id": "SecondaryContrbutor_Role1",
+      "@type": "bf2:Role",
+      "rdfs:label": "Written-By"
+    },
+    {
+      "@id": "SecondaryContrbutor_Role2",
+      "@type": "bf2:Role",
+      "rdfs:label": "Written-By"
+    },
+    {
       "@id": "Instance1",
-      "@type": "bibframe:Instance",
+      "@type": "bf2:Instance",
       "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
-      "bibframe:editionStatement": "Promo",
-      "bibframe:dimensions": {
+      "bf2:editionStatement": "Promo",
+      "bf2:dimensions": {
         "@id": "7 inches"
       },
-      "bibframe:baseMaterial": {
+      "bf2:baseMaterial": {
         "@id": "http://vocab.getty.edu/aat/300014502"
       },
-      "bibframe:carrier": {
+      "bf2:carrier": {
         "@id": "http://id.loc.gov/vocabulary/carriers/sd"
       },
-      "bibframe:provisionActivity": [
-        {
-          "@id": "ProvisionActivityDate"
-        },
-        {
-          "@id": "ProvisionActivity1"
-        },
-        {
-          "@id": "ProvisionActivity2"
-        },
-        {
-          "@id": "ProvisionActivity3"
-        }
-      ],
-      "bibframe:identifiedBy": [
+      "bf2:identifiedBy": [
         {
           "@id": "IdentifierPrimary"
         },
@@ -91,12 +132,26 @@ The second example includes full tracklist data with extra artists.
           "@id": "Identifier3"
         }
       ],
-      "bibframe:soundCharacteristic": [
+      "bf2:provisionActivity": [
         {
-          "@id": "PlayingSpeed1"
+          "@id": "ProvisionActivityDate"
         },
         {
+          "@id": "ProvisionActivity1"
+        },
+        {
+          "@id": "ProvisionActivity2"
+        },
+        {
+          "@id": "ProvisionActivity3"
+        }
+      ],
+      "bf2:soundCharacteristic": [
+        {
           "@id": "http://id.loc.gov/vocabulary/mplayback/ste"
+        },
+        {
+          "@id": "PlayingSpeed1"
         },
         {
           "@id": "http://id.loc.gov/vocabulary/mplayback/mon"
@@ -105,47 +160,85 @@ The second example includes full tracklist data with extra artists.
     },
     {
       "@id": "http://vocab.getty.edu/aat/300014502",
-      "@type": "bibframe:BaseMaterial",
+      "@type": "bf2:BaseMaterial",
       "rdfs:label": "Vinyl"
     },
     {
       "@id": "http://id.loc.gov/vocabulary/carriers/sd",
-      "@type": "bibframe:Carrier",
+      "@type": "bf2:Carrier",
       "rdfs:label": "audio disc"
     },
     {
+      "@id": "IdentifierPrimary",
+      "@type": "bf2:Identifier",
+      "rdf:value": {
+        "@value": "7141302",
+        "@type": "xsd:integer"
+      }
+    },
+    {
+      "@id": "Identifier1",
+      "@type": "bf2:Identifier",
+      "rdfs:label": "ASCAP"
+    },
+    {
+      "@id": "Identifier2",
+      "@type": "bf2:Identifier",
+      "rdfs:label": "ZSP-3842-A"
+    },
+    {
+      "@id": "Identifier3",
+      "@type": "bf2:Identifier",
+      "rdfs:label": "ZSP-3842-B"
+    },
+    {
       "@id": "ProvisionActivityDate",
-      "bibframe:date": {
+      "@type": "bf2:ProvisionActivity",
+      "bf2:date": {
         "@value": "1971",
         "@type": "xsd:date"
-      },
-      "@type": "bibframe:ProvisionActivity"
+      }
     },
     {
       "@id": "ProvisionActivity1",
-      "bibframe:agent": {
+      "@type": "bf2:ProvisionActivity",
+      "bf2:agent": {
         "@id": "TV Music Co."
-      },
-      "@type": "bibframe:ProvisionActivity"
+      }
     },
     {
       "@id": "ProvisionActivity2",
-      "bibframe:agent": {
+      "@type": "bf2:ProvisionActivity",
+      "bf2:agent": {
         "@id": "Columbia Records"
-      },
-      "@type": "bibframe:ProvisionActivity"
+      }
     },
     {
       "@id": "ProvisionActivity3",
-      "bibframe:agent": {
+      "@type": "bf2:ProvisionActivity",
+      "bf2:agent": {
         "@id": "TV Music Co."
-      },
-      "@type": "bibframe:ProvisionActivity"
+      }
+    },
+    {
+      "@id": "http://id.loc.gov/vocabulary/mplayback/ste",
+      "@type": "bf2:PlaybackChannel",
+      "rdfs:label": "stereo"
+    },
+    {
+      "@id": "PlayingSpeed1",
+      "@type": "bf2:PlayingSpeed",
+      "rdfs:label": "45 RPM"
+    },
+    {
+      "@id": "http://id.loc.gov/vocabulary/mplayback/mon",
+      "@type": "bf2:PlaybackChannel",
+      "rdfs:label": "mono"
     },
     {
       "@id": "TV Music Co.",
-      "@type": "bibframe:Agent",
-      "bibframe:role": [
+      "@type": "bf2:Agent",
+      "bf2:role": [
         {
           "@id": "PA_Role1"
         },
@@ -156,217 +249,244 @@ The second example includes full tracklist data with extra artists.
     },
     {
       "@id": "Columbia Records",
-      "@type": "bibframe:Agent",
-      "bibframe:role": {
+      "@type": "bf2:Agent",
+      "bf2:role": {
         "@id": "PA_Role2"
       }
     },
     {
       "@id": "PA_Role1",
-      "@type": "bibframe:Role",
+      "@type": "bf2:Role",
       "rdfs:label": "Label"
     },
     {
       "@id": "PA_Role2",
-      "@type": "bibframe:Role",
+      "@type": "bf2:Role",
       "rdfs:label": "Licensed From"
     },
     {
       "@id": "PA_Role3",
-      "@type": "bibframe:Role",
+      "@type": "bf2:Role",
       "rdfs:label": "Published By"
     },
     {
-      "@id": "IdentifierPrimary",
-      "@type": "bibframe:Identifier",
-      "rdf:value": {
-        "@value": "7141302",
-        "@type": "xsd:integer"
-      }
-    },
-    {
-      "@id": "Identifier1",
-      "@type": "bibframe:Identifier",
-      "rdfs:label": "ASCAP"
-    },
-    {
-      "@id": "Identifier2",
-      "@type": "bibframe:Identifier",
-      "rdfs:label": "ZSP-3842-A"
-    },
-    {
-      "@id": "Identifier3",
-      "@type": "bibframe:Identifier",
-      "rdfs:label": "ZSP-3842-B"
-    },
-    {
-      "@id": "PlayingSpeed1",
-      "@type": "bibframe:PlayingSpeed",
-      "rdfs:label": "45 RPM"
-    },
-    {
-      "@id": "http://id.loc.gov/vocabulary/mplayback/ste",
-      "@type": "bibframe:PlaybackChannel",
-      "rdfs:label": "stereo"
-    },
-    {
-      "@id": "http://id.loc.gov/vocabulary/mplayback/mon",
-      "@type": "bibframe:PlaybackChannel",
-      "rdfs:label": "mono"
-    },
-    {
       "@id": "Work2",
-      "bibframe:duration": "2:42",
-      "@type": "bibframe:Work",
-      "bibframe:title": {
+      "@type": [
+        "bf2:Work",
+        "bf2:Audio"
+      ],
+      "bf2:duration": "2:42",
+      "bf2:title": {
         "@id": "Work2Title"
+      },
+      "bf2:contribution": {
+        "@id": "Work2PrimaryContribution1"
       }
     },
     {
       "@id": "Work2Title",
-      "@type": "bibframe:Title",
-      "rdfs:label": "I Guess I'll Have To Dream The Rest"
+      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
+      "@type": "bf2:Title"
+    },
+    {
+      "@id": "Work2PrimaryContribution1",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "Frank Sinatra"
+      }
     },
     {
       "@id": "Work3",
-      "bibframe:duration": "2:42",
-      "@type": "bibframe:Work",
-      "bibframe:title": {
+      "@type": [
+        "bf2:Work",
+        "bf2:Audio"
+      ],
+      "bf2:duration": "2:42",
+      "bf2:title": {
         "@id": "Work3Title"
+      },
+      "bf2:contribution": {
+        "@id": "Work3PrimaryContribution1"
       }
     },
     {
       "@id": "Work3Title",
-      "@type": "bibframe:Title",
-      "rdfs:label": "I Guess I'll Have To Dream The Rest"
+      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
+      "@type": "bf2:Title"
+    },
+    {
+      "@id": "Work3PrimaryContribution1",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "Frank Sinatra"
+      }
+    },
+    {
+      "@id": "Frank Sinatra",
+      "@type": "bf2:Agent"
     }
   ]
 }
 ```
 ### N3
 ```
-@prefix ns0: <bf2:> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix ns1: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix ns0: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <http://njh.me/Work1>
-  a <http://id.loc.gov/ontologies/bibframe/Work> ;
-  ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string ;
-  ns1:contribution <http://njh.me/PrimaryContribution1> ;
-  ns1:genreForm <http://id.loc.gov/authorities/genreForms/gf2014027009> ;
-  ns1:hasInstance <http://njh.me/Instance1> ;
-  ns1:hasPart <http://njh.me/Work2>, <http://njh.me/Work3> .
+  a <http://id.loc.gov/ontologies/bibframe/Work>, <http://id.loc.gov/ontologies/bibframe/Audio> ;
+  ns0:contribution <http://njh.me/PrimaryContribution1>, <http://njh.me/SecondaryContribution1>, <http://njh.me/SecondaryContribution2> ;
+  ns0:genreForm <http://id.loc.gov/authorities/genreForms/gf2014027009> ;
+  ns0:hasInstance <http://njh.me/Instance1> ;
+  ns0:hasPart <http://njh.me/Work2>, <http://njh.me/Work3> ;
+  ns0:title <http://njh.me/Work1Title> .
 
 <http://njh.me/PrimaryContribution1>
   a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
-  ns1:agent <http://njh.me/Frank Sinatra> .
+  ns0:agent <http://njh.me/Frank Sinatra> .
+
+<http://njh.me/SecondaryContribution1>
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Harold Green> .
+
+<http://njh.me/SecondaryContribution2>
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Mickey Stoner> .
 
 <http://id.loc.gov/authorities/genreForms/gf2014027009>
-  a ns1:GenreForm ;
+  a ns0:GenreForm ;
   rdfs:label "Popular music"^^xsd:string .
 
 <http://njh.me/Instance1>
-  a ns1:Instance ;
+  a ns0:Instance ;
+  ns0:baseMaterial <http://vocab.getty.edu/aat/300014502> ;
+  ns0:carrier <http://id.loc.gov/vocabulary/carriers/sd> ;
+  ns0:dimensions <http://njh.me/7 inches> ;
+  ns0:editionStatement "Promo"^^xsd:string ;
+  ns0:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2>, <http://njh.me/Identifier3> ;
   ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string ;
-  ns1:baseMaterial <http://vocab.getty.edu/aat/300014502> ;
-  ns1:carrier <http://id.loc.gov/vocabulary/carriers/sd> ;
-  ns1:dimensions <http://njh.me/7 inches> ;
-  ns1:editionStatement "Promo"^^xsd:string ;
-  ns1:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2>, <http://njh.me/Identifier3> ;
-  ns1:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1>, <http://njh.me/ProvisionActivity2>, <http://njh.me/ProvisionActivity3> ;
-  ns1:soundCharacteristic <http://njh.me/PlayingSpeed1>, <http://id.loc.gov/vocabulary/mplayback/ste>, <http://id.loc.gov/vocabulary/mplayback/mon> .
+  ns0:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1>, <http://njh.me/ProvisionActivity2>, <http://njh.me/ProvisionActivity3> ;
+  ns0:soundCharacteristic <http://id.loc.gov/vocabulary/mplayback/ste>, <http://njh.me/PlayingSpeed1>, <http://id.loc.gov/vocabulary/mplayback/mon> .
 
 <http://njh.me/Work2>
-  a ns1:Work ;
-  ns1:duration "2:42"^^xsd:string ;
-  ns1:title <http://njh.me/Work2Title> .
+  a ns0:Work, ns0:Audio ;
+  ns0:contribution <http://njh.me/Work2PrimaryContribution1> ;
+  ns0:duration "2:42"^^xsd:string ;
+  ns0:title <http://njh.me/Work2Title> .
 
 <http://njh.me/Work3>
-  a ns1:Work ;
-  ns1:duration "2:42"^^xsd:string ;
-  ns1:title <http://njh.me/Work3Title> .
+  a ns0:Work, ns0:Audio ;
+  ns0:contribution <http://njh.me/Work3PrimaryContribution1> ;
+  ns0:duration "2:42"^^xsd:string ;
+  ns0:title <http://njh.me/Work3Title> .
+
+<http://njh.me/Work1Title> ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string .
+<http://njh.me/Frank Sinatra> a ns0:Agent .
+<http://njh.me/Harold Green>
+  a ns0:Agent ;
+  ns0:role <http://njh.me/SecondaryContrbutor_Role1> .
+
+<http://njh.me/Mickey Stoner>
+  a ns0:Agent ;
+  ns0:role <http://njh.me/SecondaryContrbutor_Role2> .
+
+<http://njh.me/SecondaryContrbutor_Role1>
+  a ns0:Role ;
+  rdfs:label "Written-By"^^xsd:string .
+
+<http://njh.me/SecondaryContrbutor_Role2>
+  a ns0:Role ;
+  rdfs:label "Written-By"^^xsd:string .
 
 <http://vocab.getty.edu/aat/300014502>
-  a ns1:BaseMaterial ;
+  a ns0:BaseMaterial ;
   rdfs:label "Vinyl"^^xsd:string .
 
 <http://id.loc.gov/vocabulary/carriers/sd>
-  a ns1:Carrier ;
+  a ns0:Carrier ;
   rdfs:label "audio disc"^^xsd:string .
 
 <http://njh.me/IdentifierPrimary>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdf:value 7141302 .
 
 <http://njh.me/Identifier1>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdfs:label "ASCAP"^^xsd:string .
 
 <http://njh.me/Identifier2>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdfs:label "ZSP-3842-A"^^xsd:string .
 
 <http://njh.me/Identifier3>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdfs:label "ZSP-3842-B"^^xsd:string .
 
 <http://njh.me/ProvisionActivityDate>
-  a ns1:ProvisionActivity ;
-  ns1:date "1971"^^xsd:date .
+  a ns0:ProvisionActivity ;
+  ns0:date "1971"^^xsd:date .
 
 <http://njh.me/ProvisionActivity1>
-  a ns1:ProvisionActivity ;
-  ns1:agent <http://njh.me/TV Music Co.> .
+  a ns0:ProvisionActivity ;
+  ns0:agent <http://njh.me/TV Music Co.> .
 
 <http://njh.me/ProvisionActivity2>
-  a ns1:ProvisionActivity ;
-  ns1:agent <http://njh.me/Columbia Records> .
+  a ns0:ProvisionActivity ;
+  ns0:agent <http://njh.me/Columbia Records> .
 
 <http://njh.me/ProvisionActivity3>
-  a ns1:ProvisionActivity ;
-  ns1:agent <http://njh.me/TV Music Co.> .
-
-<http://njh.me/PlayingSpeed1>
-  a ns1:PlayingSpeed ;
-  rdfs:label "45 RPM"^^xsd:string .
+  a ns0:ProvisionActivity ;
+  ns0:agent <http://njh.me/TV Music Co.> .
 
 <http://id.loc.gov/vocabulary/mplayback/ste>
-  a ns1:PlaybackChannel ;
+  a ns0:PlaybackChannel ;
   rdfs:label "stereo"^^xsd:string .
 
+<http://njh.me/PlayingSpeed1>
+  a ns0:PlayingSpeed ;
+  rdfs:label "45 RPM"^^xsd:string .
+
 <http://id.loc.gov/vocabulary/mplayback/mon>
-  a ns1:PlaybackChannel ;
+  a ns0:PlaybackChannel ;
   rdfs:label "mono"^^xsd:string .
 
 <http://njh.me/TV Music Co.>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/PA_Role1>, <http://njh.me/PA_Role3> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/PA_Role1>, <http://njh.me/PA_Role3> .
 
 <http://njh.me/Columbia Records>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/PA_Role2> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/PA_Role2> .
 
 <http://njh.me/PA_Role1>
-  a ns1:Role ;
+  a ns0:Role ;
   rdfs:label "Label"^^xsd:string .
 
 <http://njh.me/PA_Role3>
-  a ns1:Role ;
+  a ns0:Role ;
   rdfs:label "Published By"^^xsd:string .
 
 <http://njh.me/PA_Role2>
-  a ns1:Role ;
+  a ns0:Role ;
   rdfs:label "Licensed From"^^xsd:string .
 
+<http://njh.me/Work2PrimaryContribution1>
+  a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
+  ns0:agent <http://njh.me/Frank Sinatra> .
+
 <http://njh.me/Work2Title>
-  a ns1:Title ;
-  rdfs:label "I Guess I'll Have To Dream The Rest"^^xsd:string .
+  a ns0:Title ;
+  ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string .
+
+<http://njh.me/Work3PrimaryContribution1>
+  a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
+  ns0:agent <http://njh.me/Frank Sinatra> .
 
 <http://njh.me/Work3Title>
-  a ns1:Title ;
-  rdfs:label "I Guess I'll Have To Dream The Rest"^^xsd:string .
+  a ns0:Title ;
+  ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string .
 ```
 ## Example 2
 
