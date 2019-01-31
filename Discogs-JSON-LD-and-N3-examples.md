@@ -494,90 +494,113 @@ The second example includes full tracklist data with extra artists.
 ```
 {
   "@context": {
-    "bibframe": "http://id.loc.gov/ontologies/bibframe/",
+    "bf2": "http://id.loc.gov/ontologies/bibframe/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#"
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   },
   "@graph": [
     {
       "@id": "Work1",
-      "@type": "bibframe:Work",
-      "bf2:mainTitle": "Sorry / Why Remind Me",
-      "bibframe:genreForm": [
-        {
-          "@id": "http://id.loc.gov/authorities/genreForms/gf2014026879"
-        },
+      "@type": [
+        "bf2:Work",
+        "bf2:Audio"
+      ],
+      "bf2:title": {
+        "@id": "Work1Title"
+      },
+      "bf2:genreForm": [
         {
           "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009"
+        },
+        {
+          "@id": "http://id.loc.gov/authorities/genreForms/gf2014026879"
         }
       ],
-      "bibframe:contribution": [
+      "bf2:contribution": [
         {
           "@id": "PrimaryContribution1"
         },
         {
           "@id": "PrimaryContribution2"
-        }
-      ],
-      "bibframe:hasInstance": {
-        "@id": "Instance1"
-      },
-      "bibframe:hasPart": [
-        {
-          "@id": "Work2"
         },
         {
+          "@id": "SecondaryContribution1"
+        }
+      ],
+      "bf2:hasInstance": {
+        "@id": "Instance1"
+      },
+      "bf2:hasPart": [
+        {
           "@id": "Work3"
+        },
+        {
+          "@id": "Work2"
         }
       ]
     },
     {
+      "@id": "Work1Title",
+      "bf2:mainTitle": "Sorry / Why Remind Me"
+    },
+    {
       "@id": "http://id.loc.gov/authorities/genreForms/gf2014026879",
-      "rdfs:label": "Jazz",
-      "@type": "bibframe:GenreForm"
+      "@type": "bf2:GenreForm",
+      "rdfs:label": "Jazz"
     },
     {
       "@id": "http://id.loc.gov/authorities/genreForms/gf2014027009",
-      "rdfs:label": "Popular music",
-      "@type": "bibframe:GenreForm"
+      "@type": "bf2:GenreForm",
+      "rdfs:label": "Popular music"
     },
     {
       "@id": "PrimaryContribution1",
       "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
-      "bibframe:agent": {
+      "bf2:agent": {
         "@id": "Frank Sinatra"
       }
     },
     {
       "@id": "PrimaryContribution2",
       "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
-      "bibframe:agent": {
+      "bf2:agent": {
         "@id": "The Modernaires"
       }
     },
     {
+      "@id": "SecondaryContribution1",
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
+        "@id": "Axel Stordahl"
+      }
+    },
+    {
+      "@id": "Axel Stordahl",
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "SecondaryContrbutor_Role1"
+      }
+    },
+    {
+      "@id": "SecondaryContrbutor_Role1",
+      "@type": "bf2:Role",
+      "rdfs:label": "Directed By [Orchestra]"
+    },
+    {
       "@id": "Instance1",
-      "@type": "bibframe:Instance",
+      "@type": "bf2:Instance",
       "bf2:mainTitle": "Sorry / Why Remind Me",
-      "bibframe:dimensions": {
+      "bf2:dimensions": {
         "@id": "7 inches"
       },
-      "bibframe:baseMaterial": {
+      "bf2:baseMaterial": {
         "@id": "http://vocab.getty.edu/aat/300014502"
       },
-      "bibframe:carrier": {
+      "bf2:carrier": {
         "@id": "http://id.loc.gov/vocabulary/carriers/sd"
       },
-      "bibframe:provisionActivity": [
-        {
-          "@id": "ProvisionActivityDate"
-        },
-        {
-          "@id": "ProvisionActivity1"
-        }
-      ],
-      "bibframe:identifiedBy": [
+      "bf2:identifiedBy": [
         {
           "@id": "IdentifierPrimary"
         },
@@ -588,50 +611,31 @@ The second example includes full tracklist data with extra artists.
           "@id": "Identifier2"
         }
       ],
-      "bibframe:soundCharacteristic": {
+      "bf2:provisionActivity": [
+        {
+          "@id": "ProvisionActivityDate"
+        },
+        {
+          "@id": "ProvisionActivity1"
+        }
+      ],
+      "bf2:soundCharacteristic": {
         "@id": "PlayingSpeed1"
       }
     },
     {
       "@id": "http://vocab.getty.edu/aat/300014502",
-      "rdfs:label": "Vinyl",
-      "@type": "bibframe:BaseMaterial"
+      "@type": "bf2:BaseMaterial",
+      "rdfs:label": "Vinyl"
     },
     {
       "@id": "http://id.loc.gov/vocabulary/carriers/sd",
-      "rdfs:label": "audio disc",
-      "@type": "bibframe:Carrier"
-    },
-    {
-      "@id": "ProvisionActivityDate",
-      "@type": "bibframe:ProvisionActivity",
-      "bibframe:date": {
-        "@value": "1950",
-        "@type": "xsd:date"
-      }
-    },
-    {
-      "@id": "ProvisionActivity1",
-      "@type": "bibframe:ProvisionActivity",
-      "bibframe:agent": {
-        "@id": "Columbia"
-      }
-    },
-    {
-      "@id": "Columbia",
-      "@type": "bibframe:Agent",
-      "bibframe:role": {
-        "@id": "PA_Role1"
-      }
-    },
-    {
-      "@id": "PA_Role1",
-      "rdfs:label": "Label",
-      "@type": "bibframe:Role"
+      "@type": "bf2:Carrier",
+      "rdfs:label": "audio disc"
     },
     {
       "@id": "IdentifierPrimary",
-      "@type": "bibframe:Identifier",
+      "@type": "bf2:Identifier",
       "rdf:value": {
         "@value": "11620608",
         "@type": "xsd:integer"
@@ -639,26 +643,62 @@ The second example includes full tracklist data with extra artists.
     },
     {
       "@id": "Identifier1",
-      "rdfs:label": "ZLP 1892 1A",
-      "@type": "bibframe:Identifier"
+      "@type": "bf2:Identifier",
+      "rdfs:label": "ZLP 1892 1A"
     },
     {
       "@id": "Identifier2",
-      "rdfs:label": "ZLP 1893 10",
-      "@type": "bibframe:Identifier"
+      "@type": "bf2:Identifier",
+      "rdfs:label": "ZLP 1893 10"
+    },
+    {
+      "@id": "ProvisionActivityDate",
+      "@type": "bf2:ProvisionActivity",
+      "bf2:date": {
+        "@value": "1950",
+        "@type": "xsd:date"
+      }
+    },
+    {
+      "@id": "ProvisionActivity1",
+      "@type": "bf2:ProvisionActivity",
+      "bf2:agent": {
+        "@id": "Columbia"
+      }
     },
     {
       "@id": "PlayingSpeed1",
-      "rdfs:label": "33 1/3 RPM",
-      "@type": "bibframe:PlayingSpeed"
+      "@type": "bf2:PlayingSpeed",
+      "rdfs:label": "33 1/3 RPM"
+    },
+    {
+      "@id": "Columbia",
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "PA_Role1"
+      }
+    },
+    {
+      "@id": "PA_Role1",
+      "@type": "bf2:Role",
+      "rdfs:label": "Label"
     },
     {
       "@id": "Work2",
-      "@type": "bibframe:Work",
-      "bibframe:title": {
+      "@type": [
+        "bf2:Work",
+        "bf2:Audio"
+      ],
+      "bf2:title": {
         "@id": "Work2Title"
       },
-      "bibframe:contribution": [
+      "bf2:contribution": [
+        {
+          "@id": "Work2PrimaryContribution1"
+        },
+        {
+          "@id": "Work2PrimaryContribution2"
+        },
         {
           "@id": "Work2Contribution1"
         },
@@ -669,44 +709,77 @@ The second example includes full tracklist data with extra artists.
     },
     {
       "@id": "Work2Title",
-      "rdfs:label": "Sorry",
-      "@type": "bibframe:Title"
+      "bf2:mainTitle": "Sorry",
+      "@type": "bf2:Title"
+    },
+    {
+      "@id": "Work2PrimaryContribution1",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "Frank Sinatra"
+      }
+    },
+    {
+      "@id": "Work2PrimaryContribution2",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "The Modernaires"
+      }
     },
     {
       "@id": "Work2Contribution1",
-      "@type": "bibframe:Contribution",
-      "bibframe:agent": {
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
         "@id": "Buddy Pepper"
       }
     },
     {
       "@id": "Work2Contribution2",
-      "@type": "bibframe:Contribution",
-      "bibframe:agent": {
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
         "@id": "Richard Whiting"
       }
     },
     {
       "@id": "Buddy Pepper",
-      "@type": "bibframe:Agent",
-      "bibframe:role": {
-        "@id": "Contrbutor_Role1"
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "Work2ContributorRole1"
       }
     },
     {
       "@id": "Richard Whiting",
-      "@type": "bibframe:Agent",
-      "bibframe:role": {
-        "@id": "Contrbutor_Role2"
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "Work2ContributorRole2"
       }
     },
     {
+      "@id": "Work2ContributorRole1",
+      "@type": "bf2:Role",
+      "rdfs:label": "Written-By"
+    },
+    {
+      "@id": "Work2ContributorRole2",
+      "@type": "bf2:Role",
+      "rdfs:label": "Written-By"
+    },
+    {
       "@id": "Work3",
-      "@type": "bibframe:Work",
-      "bibframe:title": {
+      "@type": [
+        "bf2:Work",
+        "bf2:Audio"
+      ],
+      "bf2:title": {
         "@id": "Work3Title"
       },
-      "bibframe:contribution": [
+      "bf2:contribution": [
+        {
+          "@id": "Work3PrimaryContribution1"
+        },
+        {
+          "@id": "Work3PrimaryContribution2"
+        },
         {
           "@id": "Work3Contribution1"
         },
@@ -717,187 +790,247 @@ The second example includes full tracklist data with extra artists.
     },
     {
       "@id": "Work3Title",
-      "rdfs:label": "Why Remind Me",
-      "@type": "bibframe:Title"
+      "bf2:mainTitle": "Why Remind Me",
+      "@type": "bf2:Title"
+    },
+    {
+      "@id": "Work3PrimaryContribution1",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "Frank Sinatra"
+      }
+    },
+    {
+      "@id": "Work3PrimaryContribution2",
+      "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
+      "bf2:agent": {
+        "@id": "The Modernaires"
+      }
+    },
+    {
+      "@id": "Frank Sinatra",
+      "@type": "bf2:Agent"
+    },
+    {
+      "@id": "The Modernaires",
+      "@type": "bf2:Agent"
     },
     {
       "@id": "Work3Contribution1",
-      "@type": "bibframe:Contribution",
-      "bibframe:agent": {
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
         "@id": "Doris Tauber"
       }
     },
     {
       "@id": "Work3Contribution2",
-      "@type": "bibframe:Contribution",
-      "bibframe:agent": {
+      "@type": "bf2:Contribution",
+      "bf2:agent": {
         "@id": "Sis Willner"
       }
     },
     {
       "@id": "Doris Tauber",
-      "@type": "bibframe:Agent",
-      "bibframe:role": {
-        "@id": "Contrbutor_Role1"
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "Work3ContributorRole1"
       }
-    },
-    {
-      "@id": "Contrbutor_Role1",
-      "rdfs:label": "Written-By",
-      "@type": "bibframe:Role"
     },
     {
       "@id": "Sis Willner",
-      "@type": "bibframe:Agent",
-      "bibframe:role": {
-        "@id": "Contrbutor_Role2"
+      "@type": "bf2:Agent",
+      "bf2:role": {
+        "@id": "Work3ContributorRole2"
       }
     },
     {
-      "@id": "Contrbutor_Role2",
-      "rdfs:label": "Written-By",
-      "@type": "bibframe:Role"
+      "@id": "Work3ContributorRole1",
+      "@type": "bf2:Role",
+      "rdfs:label": "Written-By"
+    },
+    {
+      "@id": "Work3ContributorRole2",
+      "@type": "bf2:Role",
+      "rdfs:label": "Written-By"
     }
   ]
 }
 ```
 ### N3
 ```
-@prefix ns0: <bf2:> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix ns1: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix ns0: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <http://njh.me/Work1>
-  a <http://id.loc.gov/ontologies/bibframe/Work> ;
-  ns0:mainTitle "Sorry / Why Remind Me"^^xsd:string ;
-  ns1:contribution <http://njh.me/PrimaryContribution1>, <http://njh.me/PrimaryContribution2> ;
-  ns1:genreForm <http://id.loc.gov/authorities/genreForms/gf2014026879>, <http://id.loc.gov/authorities/genreForms/gf2014027009> ;
-  ns1:hasInstance <http://njh.me/Instance1> ;
-  ns1:hasPart <http://njh.me/Work2>, <http://njh.me/Work3> .
+  a <http://id.loc.gov/ontologies/bibframe/Work>, <http://id.loc.gov/ontologies/bibframe/Audio> ;
+  ns0:contribution <http://njh.me/PrimaryContribution1>, <http://njh.me/PrimaryContribution2>, <http://njh.me/SecondaryContribution1> ;
+  ns0:genreForm <http://id.loc.gov/authorities/genreForms/gf2014027009>, <http://id.loc.gov/authorities/genreForms/gf2014026879> ;
+  ns0:hasInstance <http://njh.me/Instance1> ;
+  ns0:hasPart <http://njh.me/Work3>, <http://njh.me/Work2> ;
+  ns0:title <http://njh.me/Work1Title> .
 
 <http://njh.me/PrimaryContribution1>
   a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
-  ns1:agent <http://njh.me/Frank Sinatra> .
+  ns0:agent <http://njh.me/Frank Sinatra> .
 
 <http://njh.me/PrimaryContribution2>
   a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
-  ns1:agent <http://njh.me/The Modernaires> .
+  ns0:agent <http://njh.me/The Modernaires> .
 
-<http://id.loc.gov/authorities/genreForms/gf2014026879>
-  a ns1:GenreForm ;
-  rdfs:label "Jazz"^^xsd:string .
+<http://njh.me/SecondaryContribution1>
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Axel Stordahl> .
 
 <http://id.loc.gov/authorities/genreForms/gf2014027009>
-  a ns1:GenreForm ;
+  a ns0:GenreForm ;
   rdfs:label "Popular music"^^xsd:string .
 
-<http://njh.me/Instance1>
-  a ns1:Instance ;
-  ns0:mainTitle "Sorry / Why Remind Me"^^xsd:string ;
-  ns1:baseMaterial <http://vocab.getty.edu/aat/300014502> ;
-  ns1:carrier <http://id.loc.gov/vocabulary/carriers/sd> ;
-  ns1:dimensions <http://njh.me/7 inches> ;
-  ns1:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2> ;
-  ns1:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1> ;
-  ns1:soundCharacteristic <http://njh.me/PlayingSpeed1> .
+<http://id.loc.gov/authorities/genreForms/gf2014026879>
+  a ns0:GenreForm ;
+  rdfs:label "Jazz"^^xsd:string .
 
-<http://njh.me/Work2>
-  a ns1:Work ;
-  ns1:contribution <http://njh.me/Work2Contribution1>, <http://njh.me/Work2Contribution2> ;
-  ns1:title <http://njh.me/Work2Title> .
+<http://njh.me/Instance1>
+  a ns0:Instance ;
+  ns0:baseMaterial <http://vocab.getty.edu/aat/300014502> ;
+  ns0:carrier <http://id.loc.gov/vocabulary/carriers/sd> ;
+  ns0:dimensions <http://njh.me/7 inches> ;
+  ns0:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2> ;
+  ns0:mainTitle "Sorry / Why Remind Me"^^xsd:string ;
+  ns0:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1> ;
+  ns0:soundCharacteristic <http://njh.me/PlayingSpeed1> .
 
 <http://njh.me/Work3>
-  a ns1:Work ;
-  ns1:contribution <http://njh.me/Work3Contribution1>, <http://njh.me/Work3Contribution2> ;
-  ns1:title <http://njh.me/Work3Title> .
+  a ns0:Work, ns0:Audio ;
+  ns0:contribution <http://njh.me/Work3PrimaryContribution1>, <http://njh.me/Work3PrimaryContribution2>, <http://njh.me/Work3Contribution1>, <http://njh.me/Work3Contribution2> ;
+  ns0:title <http://njh.me/Work3Title> .
+
+<http://njh.me/Work2>
+  a ns0:Work, ns0:Audio ;
+  ns0:contribution <http://njh.me/Work2PrimaryContribution1>, <http://njh.me/Work2PrimaryContribution2>, <http://njh.me/Work2Contribution1>, <http://njh.me/Work2Contribution2> ;
+  ns0:title <http://njh.me/Work2Title> .
+
+<http://njh.me/Work1Title> ns0:mainTitle "Sorry / Why Remind Me"^^xsd:string .
+<http://njh.me/Frank Sinatra> a ns0:Agent .
+<http://njh.me/The Modernaires> a ns0:Agent .
+<http://njh.me/Axel Stordahl>
+  a ns0:Agent ;
+  ns0:role <http://njh.me/SecondaryContrbutor_Role1> .
+
+<http://njh.me/SecondaryContrbutor_Role1>
+  a ns0:Role ;
+  rdfs:label "Directed By [Orchestra]"^^xsd:string .
 
 <http://vocab.getty.edu/aat/300014502>
-  a ns1:BaseMaterial ;
+  a ns0:BaseMaterial ;
   rdfs:label "Vinyl"^^xsd:string .
 
 <http://id.loc.gov/vocabulary/carriers/sd>
-  a ns1:Carrier ;
+  a ns0:Carrier ;
   rdfs:label "audio disc"^^xsd:string .
 
 <http://njh.me/IdentifierPrimary>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdf:value 11620608 .
 
 <http://njh.me/Identifier1>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdfs:label "ZLP 1892 1A"^^xsd:string .
 
 <http://njh.me/Identifier2>
-  a ns1:Identifier ;
+  a ns0:Identifier ;
   rdfs:label "ZLP 1893 10"^^xsd:string .
 
 <http://njh.me/ProvisionActivityDate>
-  a ns1:ProvisionActivity ;
-  ns1:date "1950"^^xsd:date .
+  a ns0:ProvisionActivity ;
+  ns0:date "1950"^^xsd:date .
 
 <http://njh.me/ProvisionActivity1>
-  a ns1:ProvisionActivity ;
-  ns1:agent <http://njh.me/Columbia> .
+  a ns0:ProvisionActivity ;
+  ns0:agent <http://njh.me/Columbia> .
 
 <http://njh.me/PlayingSpeed1>
-  a ns1:PlayingSpeed ;
+  a ns0:PlayingSpeed ;
   rdfs:label "33 1/3 RPM"^^xsd:string .
 
 <http://njh.me/Columbia>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/PA_Role1> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/PA_Role1> .
 
 <http://njh.me/PA_Role1>
-  a ns1:Role ;
+  a ns0:Role ;
   rdfs:label "Label"^^xsd:string .
 
+<http://njh.me/Work2PrimaryContribution1>
+  a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
+  ns0:agent <http://njh.me/Frank Sinatra> .
+
+<http://njh.me/Work2PrimaryContribution2>
+  a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
+  ns0:agent <http://njh.me/The Modernaires> .
+
 <http://njh.me/Work2Contribution1>
-  a ns1:Contribution ;
-  ns1:agent <http://njh.me/Buddy Pepper> .
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Buddy Pepper> .
 
 <http://njh.me/Work2Contribution2>
-  a ns1:Contribution ;
-  ns1:agent <http://njh.me/Richard Whiting> .
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Richard Whiting> .
 
 <http://njh.me/Work2Title>
-  a ns1:Title ;
-  rdfs:label "Sorry"^^xsd:string .
+  a ns0:Title ;
+  ns0:mainTitle "Sorry"^^xsd:string .
 
 <http://njh.me/Buddy Pepper>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/Contrbutor_Role1> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/Work2ContributorRole1> .
 
 <http://njh.me/Richard Whiting>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/Contrbutor_Role2> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/Work2ContributorRole2> .
 
-<http://njh.me/Contrbutor_Role1>
-  a ns1:Role ;
+<http://njh.me/Work2ContributorRole1>
+  a ns0:Role ;
   rdfs:label "Written-By"^^xsd:string .
 
-<http://njh.me/Contrbutor_Role2>
-  a ns1:Role ;
+<http://njh.me/Work2ContributorRole2>
+  a ns0:Role ;
   rdfs:label "Written-By"^^xsd:string .
+
+<http://njh.me/Work3PrimaryContribution1>
+  a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
+  ns0:agent <http://njh.me/Frank Sinatra> .
+
+<http://njh.me/Work3PrimaryContribution2>
+  a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
+  ns0:agent <http://njh.me/The Modernaires> .
 
 <http://njh.me/Work3Contribution1>
-  a ns1:Contribution ;
-  ns1:agent <http://njh.me/Doris Tauber> .
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Doris Tauber> .
 
 <http://njh.me/Work3Contribution2>
-  a ns1:Contribution ;
-  ns1:agent <http://njh.me/Sis Willner> .
+  a ns0:Contribution ;
+  ns0:agent <http://njh.me/Sis Willner> .
 
 <http://njh.me/Work3Title>
-  a ns1:Title ;
-  rdfs:label "Why Remind Me"^^xsd:string .
+  a ns0:Title ;
+  ns0:mainTitle "Why Remind Me"^^xsd:string .
 
 <http://njh.me/Doris Tauber>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/Contrbutor_Role1> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/Work3ContributorRole1> .
 
 <http://njh.me/Sis Willner>
-  a ns1:Agent ;
-  ns1:role <http://njh.me/Contrbutor_Role2> .
+  a ns0:Agent ;
+  ns0:role <http://njh.me/Work3ContributorRole2> .
+
+<http://njh.me/Work3ContributorRole1>
+  a ns0:Role ;
+  rdfs:label "Written-By"^^xsd:string .
+
+<http://njh.me/Work3ContributorRole2>
+  a ns0:Role ;
+  rdfs:label "Written-By"^^xsd:string .
 ```
