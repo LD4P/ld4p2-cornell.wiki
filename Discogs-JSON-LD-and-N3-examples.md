@@ -29,13 +29,13 @@ The second example includes full tracklist data with extra artists.
       },
       "bf2:contribution": [
         {
-          "@id": "PrimaryContribution1"
+          "@id": "Work1PrimaryContribution1"
         },
         {
-          "@id": "SecondaryContribution1"
+          "@id": "Work1SecondaryContribution1"
         },
         {
-          "@id": "SecondaryContribution2"
+          "@id": "Work1SecondaryContribution2"
         }
       ],
       "bf2:hasInstance": {
@@ -60,21 +60,21 @@ The second example includes full tracklist data with extra artists.
       "rdfs:label": "Popular music"
     },
     {
-      "@id": "PrimaryContribution1",
+      "@id": "Work1PrimaryContribution1",
       "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
       "bf2:agent": {
         "@id": "Frank Sinatra"
       }
     },
     {
-      "@id": "SecondaryContribution1",
+      "@id": "Work1SecondaryContribution1",
       "@type": "bf2:Contribution",
       "bf2:agent": {
         "@id": "Harold Green"
       }
     },
     {
-      "@id": "SecondaryContribution2",
+      "@id": "Work1SecondaryContribution2",
       "@type": "bf2:Contribution",
       "bf2:agent": {
         "@id": "Mickey Stoner"
@@ -84,23 +84,23 @@ The second example includes full tracklist data with extra artists.
       "@id": "Harold Green",
       "@type": "bf2:Agent",
       "bf2:role": {
-        "@id": "SecondaryContrbutor_Role1"
+        "@id": "Work1SecondaryContributor_Role1"
       }
     },
     {
       "@id": "Mickey Stoner",
       "@type": "bf2:Agent",
       "bf2:role": {
-        "@id": "SecondaryContrbutor_Role2"
+        "@id": "Work1SecondaryContributor_Role2"
       }
     },
     {
-      "@id": "SecondaryContrbutor_Role1",
+      "@id": "Work1SecondaryContributor_Role1",
       "@type": "bf2:Role",
       "rdfs:label": "Written-By"
     },
     {
-      "@id": "SecondaryContrbutor_Role2",
+      "@id": "Work1SecondaryContributor_Role2",
       "@type": "bf2:Role",
       "rdfs:label": "Written-By"
     },
@@ -337,21 +337,21 @@ The second example includes full tracklist data with extra artists.
 
 <http://njh.me/Work1>
   a <http://id.loc.gov/ontologies/bibframe/Work>, <http://id.loc.gov/ontologies/bibframe/Audio> ;
-  ns0:contribution <http://njh.me/PrimaryContribution1>, <http://njh.me/SecondaryContribution1>, <http://njh.me/SecondaryContribution2> ;
+  ns0:contribution <http://njh.me/Work1PrimaryContribution1>, <http://njh.me/Work1SecondaryContribution1>, <http://njh.me/Work1SecondaryContribution2> ;
   ns0:genreForm <http://id.loc.gov/authorities/genreForms/gf2014027009> ;
   ns0:hasInstance <http://njh.me/Instance1> ;
   ns0:hasPart <http://njh.me/Work2>, <http://njh.me/Work3> ;
   ns0:title <http://njh.me/Work1Title> .
 
-<http://njh.me/PrimaryContribution1>
+<http://njh.me/Work1PrimaryContribution1>
   a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
   ns0:agent <http://njh.me/Frank Sinatra> .
 
-<http://njh.me/SecondaryContribution1>
+<http://njh.me/Work1SecondaryContribution1>
   a ns0:Contribution ;
   ns0:agent <http://njh.me/Harold Green> .
 
-<http://njh.me/SecondaryContribution2>
+<http://njh.me/Work1SecondaryContribution2>
   a ns0:Contribution ;
   ns0:agent <http://njh.me/Mickey Stoner> .
 
@@ -386,17 +386,17 @@ The second example includes full tracklist data with extra artists.
 <http://njh.me/Frank Sinatra> a ns0:Agent .
 <http://njh.me/Harold Green>
   a ns0:Agent ;
-  ns0:role <http://njh.me/SecondaryContrbutor_Role1> .
+  ns0:role <http://njh.me/Work1SecondaryContributor_Role1> .
 
 <http://njh.me/Mickey Stoner>
   a ns0:Agent ;
-  ns0:role <http://njh.me/SecondaryContrbutor_Role2> .
+  ns0:role <http://njh.me/Work1SecondaryContributor_Role2> .
 
-<http://njh.me/SecondaryContrbutor_Role1>
+<http://njh.me/Work1SecondaryContributor_Role1>
   a ns0:Role ;
   rdfs:label "Written-By"^^xsd:string .
 
-<http://njh.me/SecondaryContrbutor_Role2>
+<http://njh.me/Work1SecondaryContributor_Role2>
   a ns0:Role ;
   rdfs:label "Written-By"^^xsd:string .
 
@@ -519,13 +519,13 @@ The second example includes full tracklist data with extra artists.
       ],
       "bf2:contribution": [
         {
-          "@id": "PrimaryContribution1"
+          "@id": "Work1PrimaryContribution1"
         },
         {
-          "@id": "PrimaryContribution2"
+          "@id": "Work1PrimaryContribution2"
         },
         {
-          "@id": "SecondaryContribution1"
+          "@id": "Work1SecondaryContribution1"
         }
       ],
       "bf2:hasInstance": {
@@ -555,21 +555,21 @@ The second example includes full tracklist data with extra artists.
       "rdfs:label": "Popular music"
     },
     {
-      "@id": "PrimaryContribution1",
+      "@id": "Work1PrimaryContribution1",
       "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
       "bf2:agent": {
         "@id": "Frank Sinatra"
       }
     },
     {
-      "@id": "PrimaryContribution2",
+      "@id": "Work1PrimaryContribution2",
       "@type": "http://id.loc.gov/ontologies/bflc/PrimaryContribution",
       "bf2:agent": {
         "@id": "The Modernaires"
       }
     },
     {
-      "@id": "SecondaryContribution1",
+      "@id": "Work1SecondaryContribution1",
       "@type": "bf2:Contribution",
       "bf2:agent": {
         "@id": "Axel Stordahl"
@@ -579,11 +579,11 @@ The second example includes full tracklist data with extra artists.
       "@id": "Axel Stordahl",
       "@type": "bf2:Agent",
       "bf2:role": {
-        "@id": "SecondaryContrbutor_Role1"
+        "@id": "Work1SecondaryContributor_Role1"
       }
     },
     {
-      "@id": "SecondaryContrbutor_Role1",
+      "@id": "Work1SecondaryContributor_Role1",
       "@type": "bf2:Role",
       "rdfs:label": "Directed By [Orchestra]"
     },
@@ -865,21 +865,21 @@ The second example includes full tracklist data with extra artists.
 
 <http://njh.me/Work1>
   a <http://id.loc.gov/ontologies/bibframe/Work>, <http://id.loc.gov/ontologies/bibframe/Audio> ;
-  ns0:contribution <http://njh.me/PrimaryContribution1>, <http://njh.me/PrimaryContribution2>, <http://njh.me/SecondaryContribution1> ;
+  ns0:contribution <http://njh.me/Work1PrimaryContribution1>, <http://njh.me/Work1PrimaryContribution2>, <http://njh.me/Work1SecondaryContribution1> ;
   ns0:genreForm <http://id.loc.gov/authorities/genreForms/gf2014027009>, <http://id.loc.gov/authorities/genreForms/gf2014026879> ;
   ns0:hasInstance <http://njh.me/Instance1> ;
   ns0:hasPart <http://njh.me/Work3>, <http://njh.me/Work2> ;
   ns0:title <http://njh.me/Work1Title> .
 
-<http://njh.me/PrimaryContribution1>
+<http://njh.me/Work1PrimaryContribution1>
   a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
   ns0:agent <http://njh.me/Frank Sinatra> .
 
-<http://njh.me/PrimaryContribution2>
+<http://njh.me/Work1PrimaryContribution2>
   a <http://id.loc.gov/ontologies/bflc/PrimaryContribution> ;
   ns0:agent <http://njh.me/The Modernaires> .
 
-<http://njh.me/SecondaryContribution1>
+<http://njh.me/Work1SecondaryContribution1>
   a ns0:Contribution ;
   ns0:agent <http://njh.me/Axel Stordahl> .
 
@@ -916,9 +916,9 @@ The second example includes full tracklist data with extra artists.
 <http://njh.me/The Modernaires> a ns0:Agent .
 <http://njh.me/Axel Stordahl>
   a ns0:Agent ;
-  ns0:role <http://njh.me/SecondaryContrbutor_Role1> .
+  ns0:role <http://njh.me/Work1SecondaryContributor_Role1> .
 
-<http://njh.me/SecondaryContrbutor_Role1>
+<http://njh.me/Work1SecondaryContributor_Role1>
   a ns0:Role ;
   rdfs:label "Directed By [Orchestra]"^^xsd:string .
 
