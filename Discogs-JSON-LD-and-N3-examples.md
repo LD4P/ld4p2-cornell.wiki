@@ -372,9 +372,9 @@ The second example includes full tracklist data with extra artists.
   ns0:dimensions <http://njh.me/7 inches> ;
   ns0:editionStatement "Promo"^^xsd:string ;
   ns0:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2>, <http://njh.me/Identifier3> ;
-  ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string ;
   ns0:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1>, <http://njh.me/ProvisionActivity2>, <http://njh.me/ProvisionActivity3> ;
-  ns0:soundCharacteristic <http://id.loc.gov/vocabulary/mplayback/ste>, <http://njh.me/PlayingSpeed1>, <http://id.loc.gov/vocabulary/mplayback/mon> .
+  ns0:soundCharacteristic <http://id.loc.gov/vocabulary/mplayback/ste>, <http://njh.me/PlayingSpeed1>, <http://id.loc.gov/vocabulary/mplayback/mon> ;
+  ns0:title <http://njh.me/Instance1Title> .
 
 <http://njh.me/Work2>
   a ns0:Work, ns0:Audio ;
@@ -458,6 +458,7 @@ The second example includes full tracklist data with extra artists.
   a ns0:PlaybackChannel ;
   rdfs:label "mono"^^xsd:string .
 
+<http://njh.me/Instance1Title> ns0:mainTitle "I Guess I'll Have To Dream The Rest"^^xsd:string .
 <http://njh.me/TV Music Co.>
   a ns0:Agent ;
   ns0:role <http://njh.me/PA_Role1>, <http://njh.me/PA_Role3> .
@@ -596,9 +597,11 @@ The second example includes full tracklist data with extra artists.
     {
       "@id": "Instance1",
       "@type": "bf2:Instance",
-      "bf2:mainTitle": "Sorry / Why Remind Me",
       "bf2:dimensions": {
         "@id": "7 inches"
+      },
+      "bf2:title": {
+        "@id": "Instance1Title"
       },
       "bf2:baseMaterial": {
         "@id": "http://vocab.getty.edu/aat/300014502"
@@ -628,6 +631,10 @@ The second example includes full tracklist data with extra artists.
       "bf2:soundCharacteristic": {
         "@id": "PlayingSpeed1"
       }
+    },
+    {
+      "@id": "Instance1Title",
+      "bf2:mainTitle": "Sorry / Why Remind Me"
     },
     {
       "@id": "http://vocab.getty.edu/aat/300014502",
@@ -903,9 +910,9 @@ The second example includes full tracklist data with extra artists.
   ns0:carrier <http://id.loc.gov/vocabulary/carriers/sd> ;
   ns0:dimensions <http://njh.me/7 inches> ;
   ns0:identifiedBy <http://njh.me/IdentifierPrimary>, <http://njh.me/Identifier1>, <http://njh.me/Identifier2> ;
-  ns0:mainTitle "Sorry / Why Remind Me"^^xsd:string ;
   ns0:provisionActivity <http://njh.me/ProvisionActivityDate>, <http://njh.me/ProvisionActivity1> ;
-  ns0:soundCharacteristic <http://njh.me/PlayingSpeed1> .
+  ns0:soundCharacteristic <http://njh.me/PlayingSpeed1> ;
+  ns0:title <http://njh.me/Instance1Title> .
 
 <http://njh.me/Work3>
   a ns0:Work, ns0:Audio ;
@@ -960,6 +967,7 @@ The second example includes full tracklist data with extra artists.
   a ns0:PlayingSpeed ;
   rdfs:label "33 1/3 RPM"^^xsd:string .
 
+<http://njh.me/Instance1Title> ns0:mainTitle "Sorry / Why Remind Me"^^xsd:string .
 <http://njh.me/Columbia>
   a ns0:Agent ;
   ns0:role <http://njh.me/PA_Role1> .
