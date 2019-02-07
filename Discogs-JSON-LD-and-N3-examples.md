@@ -107,8 +107,10 @@ The second example includes full tracklist data with extra artists.
     {
       "@id": "Instance1",
       "@type": "bf2:Instance",
-      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest",
       "bf2:editionStatement": "Promo",
+      "bf2:title": {
+        "@id": "Instance1Title"
+      },
       "bf2:dimensions": {
         "@id": "7 inches"
       },
@@ -157,6 +159,10 @@ The second example includes full tracklist data with extra artists.
           "@id": "http://id.loc.gov/vocabulary/mplayback/mon"
         }
       ]
+    },
+   {
+      "@id": "Instance1Title",
+      "bf2:mainTitle": "I Guess I'll Have To Dream The Rest"
     },
     {
       "@id": "http://vocab.getty.edu/aat/300014502",
